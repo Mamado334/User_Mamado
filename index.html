@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کارگاه پایگاه داده | DBMS و MySQL</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f4efe5;--paper:#fffdf8;--ink:#282720;--muted:#6d685f;--red:#a63d32;--coral:#d66b55;--olive:#68734b;--line:#ded5c7;--code:#202a27}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.95}
+.wrap{width:min(1080px,92%);margin:auto}a{color:inherit;text-decoration:none}
+header{background:#282720;color:#fff8ec;padding:24px 0 62px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;left:-120px;top:80px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}
+nav{display:flex;justify-content:space-between;align-items:center;gap:15px;position:relative;z-index:1;flex-wrap:wrap}.brand{font-weight:800;color:#e5a18a}.nav{display:flex;gap:15px;flex-wrap:wrap;color:#ddd2c2;font-size:.88rem}.nav a:hover{color:#e5a18a}
+.hero{position:relative;z-index:1;max-width:760px;padding-top:55px}.eyebrow{color:#e5a18a}.hero h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.4;margin:10px 0}.hero p{color:#d1c8b9}.cta{display:inline-block;background:var(--coral);color:white;padding:9px 20px;margin-top:12px;border-radius:4px;font-weight:700}
+main{padding:40px 0}.introline{border-right:5px solid var(--red);padding:4px 16px;color:var(--muted);margin:0 0 30px}
+section{padding:24px 0 38px;scroll-margin-top:12px}.head{display:flex;align-items:center;gap:14px;margin-bottom:18px}.no{font-size:2rem;color:var(--coral);font-weight:800}.head h2{margin:0;font-size:1.65rem}.lead{color:var(--muted);margin:-8px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:20px 22px;box-shadow:0 8px 22px #51432b0b}.card h3{margin:0 0 7px;color:var(--red)}.card p{margin:7px 0;color:var(--muted)}
+.callout{background:#e8e5d7;border-right:4px solid var(--olive);padding:13px 17px;margin:17px 0;color:#44483a}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:15px}.compare .card{border-top:4px solid var(--olive)}.compare .card:last-child{border-top-color:var(--coral)}
+table{border-collapse:collapse;width:100%;background:var(--paper);margin:14px 0;border:1px solid var(--line);font-size:.92rem}th,td{text-align:right;padding:10px 13px;border-bottom:1px solid var(--line)}th{background:#e9e2d5;color:#51483b}tr:last-child td{border-bottom:0}
+.code-title{font-size:.9rem;color:var(--olive);font-weight:800;margin:18px 0 5px}.code{background:var(--code);color:#e7f1df;border-radius:7px;padding:16px 18px;overflow:auto;direction:ltr;text-align:left;white-space:pre;font: .87rem/1.8 ui-monospace,Consolas,monospace}
+.steps{display:grid;gap:11px;counter-reset:s}.step{background:var(--paper);border:1px solid var(--line);padding:13px 17px;border-radius:5px}.step:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:29px;height:29px;background:var(--olive);color:white;border-radius:50%;margin-left:10px}
+.entities{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.entity{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--olive);padding:14px}.entity h3{margin:0;color:var(--red)}.entity ul{margin:7px 0 0;padding-right:20px;color:var(--muted);font-size:.92rem}
+.diagram{background:var(--paper);border:1px solid var(--line);padding:15px;overflow-x:auto}.diagram svg{width:100%;min-width:620px}.box{fill:#f4efe5;stroke:#a63d32;stroke-width:2}.edge{stroke:#68734b;stroke-width:2.5;fill:none}.dt{font-family:Tahoma;fill:#282720;font-size:15px}.sm{font-family:Tahoma;fill:#6d685f;font-size:12px}
+footer{background:#282720;color:#cfc5b5;padding:23px 0;text-align:center;margin-top:30px}
+@media(max-width:700px){.grid,.compare{grid-template-columns:1fr}.entities{grid-template-columns:1fr}.hero{padding-top:35px}.head h2{font-size:1.35rem}.nav{gap:9px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<nav><a class="brand" href="#">DB LAB / کارگاه پایگاه داده</a><div class="nav"><a href="#dbms">DBMS</a><a href="#sql">SQL و MySQL</a><a href="#security">کاربران</a><a href="#phpmyadmin">phpMyAdmin</a><a href="#library">کتابخانه</a></div></nav>
+<div class="hero"><div class="eyebrow">راهنمای عملی · بخش دوم</div><h1>از مدیریت داده تا ساخت پایگاه دادهٔ کتابخانه</h1><p>در این درس با DBMS، تفاوت SQL و NoSQL، سیستم MySQL، Collation، سطح دسترسی کاربران، محیط phpMyAdmin و طراحی عملی پایگاه دادهٔ کتابخانه آشنا می‌شویم.</p><a class="cta" href="#dbms">شروع کارگاه</a></div>
+</div></header>
+<main class="wrap">
+<p class="introline">سناریوی آموزشی: می‌خواهیم برای یک کتابخانه، اطلاعات کتاب‌ها، اعضا و امانت‌ها را ذخیره کنیم؛ سپس بتوانیم آن‌ها را جست‌وجو و مدیریت کنیم.</p>
+
+<section id="dbms"><div class="head"><span class="no">01</span><h2>سیستم مدیریت پایگاه داده (DBMS)</h2></div>
+<div class="grid"><article class="card"><h3>DBMS چیست؟</h3><p>DBMS مخفف Database Management System است؛ نرم‌افزاری که ساخت، نگهداری و مدیریت پایگاه داده را انجام می‌دهد و بین برنامه یا کاربر و داده‌ها قرار می‌گیرد.</p></article>
+<article class="card"><h3>وظایف DBMS</h3><p>ذخیره، جست‌وجو، افزودن، ویرایش و حذف داده‌ها؛ کنترل دسترسی کاربران؛ پشتیبان‌گیری و کمک به حفظ یکپارچگی اطلاعات.</p></article></div>
+<div class="callout"><b>مثال:</b> در کتابخانه، DBMS کمک می‌کند کتاب جدید ثبت شود، وضعیت امانت مشخص شود و فقط افراد مجاز بتوانند اطلاعات را تغییر دهند.</div></section>
+
+<section id="sql"><div class="head"><span class="no">02</span><h2>معرفی SQL و NoSQL</h2></div>
+<div class="compare"><article class="card"><h3>SQL</h3><p>پایگاه داده‌های رابطه‌ای معمولاً اطلاعات را در جدول‌هایی با سطر و ستون ذخیره می‌کنند. ساختار و ارتباط جدول‌ها مشخص است و برای تعریف و پرس‌وجو از زبان SQL استفاده می‌شود.</p><p><b>نمونه‌ها:</b> MySQL، PostgreSQL و SQL Server.</p></article>
+<article class="card"><h3>NoSQL</h3><p>خانواده‌ای از پایگاه داده‌های غیررابطه‌ای است. داده‌ها ممکن است به شکل سند، کلید-مقدار، گراف یا ستون‌گسترده نگهداری شوند و ساختارشان بسته به سیستم انعطاف‌پذیر باشد.</p><p><b>نمونه:</b> MongoDB برای داده‌های سندمحور.</p></article></div>
+<table><tr><th>مقایسه</th><th>SQL</th><th>NoSQL</th></tr><tr><td>ساختار رایج</td><td>جدول و رابطه</td><td>سند، گراف، کلید-مقدار و...</td></tr><tr><td>طرح داده</td><td>معمولاً از پیش تعریف‌شده</td><td>بسته به محصول، منعطف‌تر</td></tr><tr><td>روش پرس‌وجو</td><td>زبان SQL</td><td>وابسته به نوع پایگاه داده</td></tr></table>
+<div class="callout">SQL و NoSQL رقیبِ خوب و بد نیستند؛ انتخاب آن‌ها به نوع پروژه و نیازهای برنامه بستگی دارد.</div></section>
+
+<section id="mysql"><div class="head"><span class="no">03</span><h2>معرفی MySQL و زبان SQL</h2></div>
+<div class="grid"><article class="card"><h3>MySQL چیست؟</h3><p>MySQL یک سیستم مدیریت پایگاه دادهٔ رابطه‌ای (RDBMS) است. داده‌ها را در جدول‌های مرتبط نگهداری می‌کند و از SQL برای کار با آن‌ها پشتیبانی می‌کند.</p></article>
+<article class="card"><h3>SQL چیست؟</h3><p>SQL مخفف Structured Query Language و زبان استانداردی برای تعریف ساختار و انجام عملیات روی داده‌های پایگاه‌های رابطه‌ای است.</p></article></div>
+<div class="code-title">نمونه دستورهای ابتدایی</div><pre class="code">CREATE DATABASE library_db;
+USE library_db;
+SHOW TABLES;
+SELECT * FROM Books;</pre>
+<p class="lead">دستورهای SQL را می‌توان به گروه‌هایی مانند DDL (تعریف ساختار)، DML (تغییر داده‌ها)، DQL (پرس‌وجو) و DCL (کنترل دسترسی) تقسیم کرد.</p></section>
+
+<section id="collation"><div class="head"><span class="no">04</span><h2>Collation چیست؟</h2></div>
+<div class="card"><p>Collation مجموعه قوانینی است که مشخص می‌کند متن‌ها هنگام مقایسه و مرتب‌سازی چگونه با هم سنجیده شوند؛ مثلاً تفاوت حروف بزرگ و کوچک یا نشانه‌های زبانی چگونه در نظر گرفته شود.</p><p>در MySQL، Collation به Character Set وابسته است. برای ذخیره درست متن فارسی معمولاً از مجموعه‌کاراکتر <b>utf8mb4</b> استفاده می‌شود.</p></div>
+<div class="code-title">نمونه تعیین مجموعه‌کاراکتر و Collation</div><pre class="code">CREATE DATABASE library_db
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;</pre>
+<div class="callout">Collation روی مقایسه و مرتب‌سازی متن اثر می‌گذارد. نام Collationهای قابل استفاده ممکن است با نسخه MySQL تفاوت داشته باشد.</div></section>
+
+<section id="security"><div class="head"><span class="no">05</span><h2>کاربر (User)، Privileges و GRANT</h2></div>
+<div class="grid"><article class="card"><h3>User</h3><p>حسابی است که با نام کاربری و روش احراز هویت به پایگاه داده متصل می‌شود. برای هر کاربر می‌توان دسترسی جداگانه تعریف کرد.</p></article>
+<article class="card"><h3>Privileges</h3><p>مجوزهایی هستند که تعیین می‌کنند کاربر چه کارهایی می‌تواند انجام دهد؛ مانند SELECT برای خواندن، INSERT برای افزودن، UPDATE برای ویرایش و DELETE برای حذف.</p></article>
+<article class="card"><h3>GRANT</h3><p>دستور GRANT برای اعطای مجوز به یک کاربر استفاده می‌شود.</p></article>
+<article class="card"><h3>REVOKE</h3><p>دستور REVOKE برای پس گرفتن مجوزهایی به کار می‌رود که قبلاً به کاربر داده شده‌اند.</p></article></div>
+<div class="code-title">نمونه آموزشی در MySQL</div><pre class="code">CREATE USER 'library_reader'@'localhost'
+IDENTIFIED BY 'ChangeThis_Password!';
+
+GRANT SELECT ON library_db.Books
+TO 'library_reader'@'localhost';
+
+SHOW GRANTS FOR 'library_reader'@'localhost';</pre>
+<div class="callout">رمز بالا فقط نمونه است. در استفاده واقعی رمز قوی و منحصربه‌فرد انتخاب کن و فقط دسترسی موردنیاز را بده.</div></section>
+
+<section id="phpmyadmin"><div class="head"><span class="no">06</span><h2>آشنایی با محیط phpMyAdmin</h2></div>
+<p class="lead">phpMyAdmin یک ابزار تحت وب برای مدیریت MySQL و MariaDB است. بسیاری از کارها را می‌توان با رابط گرافیکی آن انجام داد.</p>
+<div class="steps"><div class="step"><b>صفحه اصلی:</b> پس از ورود، فهرست پایگاه‌های داده در ستون کناری دیده می‌شود.</div>
+<div class="step"><b>Databases:</b> برای ساخت پایگاه داده، نام آن را وارد می‌کنیم و Create را می‌زنیم.</div>
+<div class="step"><b>ساخت جدول:</b> پایگاه داده را باز می‌کنیم، نام جدول و تعداد ستون‌ها را مشخص می‌کنیم.</div>
+<div class="step"><b>Structure:</b> ستون‌ها، نوع داده، کلید اصلی و تنظیمات آن‌ها را می‌بینیم یا تغییر می‌دهیم.</div>
+<div class="step"><b>SQL:</b> از این زبانه می‌توان دستورهایی مثل CREATE TABLE و ALTER TABLE را اجرا کرد.</div>
+<div class="step"><b>Browse و Insert:</b> در Browse رکوردها را می‌بینیم و در Insert رکورد جدید اضافه می‌کنیم.</div></div>
+<div class="callout">phpMyAdmin خودِ پایگاه داده نیست؛ ابزار مدیریتی است که به سرور MySQL یا MariaDB متصل می‌شود.</div></section>
+
+<section id="library"><div class="head"><span class="no">07</span><h2>محیط عملیاتی کتابخانه: موجودیت‌ها، روابط و فیلدها</h2></div>
+<p class="lead">موجودیت چیزی است که می‌خواهیم اطلاعاتش را نگهداری کنیم. در پروژه کتابخانه سه موجودیت اصلی انتخاب می‌کنیم:</p>
+<div class="entities">
+<div class="entity"><h3>کتاب (Books)</h3><ul><li>BookID: شناسه کتاب</li><li>Title: عنوان کتاب</li><li>Author: نویسنده</li><li>ISBN: شابک</li><li>PublishYear: سال انتشار</li></ul></div>
+<div class="entity"><h3>عضو (Members)</h3><ul><li>MemberID: شناسه عضو</li><li>FullName: نام کامل</li><li>Phone: شماره تماس</li><li>JoinDate: تاریخ عضویت</li></ul></div>
+<div class="entity"><h3>امانت (Loans)</h3><ul><li>LoanID: شناسه امانت</li><li>BookID: شناسه کتاب</li><li>MemberID: شناسه عضو</li><li>LoanDate: تاریخ امانت</li><li>ReturnDate: تاریخ بازگشت</li></ul></div></div>
+<p>هر عضو می‌تواند چند امانت داشته باشد و هر کتاب نیز در طول زمان می‌تواند در چند رکورد امانت ظاهر شود. جدول Loans بین اعضا و کتاب‌ها قرار می‌گیرد و شناسه هر دو را به‌عنوان کلید خارجی نگه می‌دارد.</p>
+<div class="diagram"><svg viewBox="0 0 900 300" role="img" aria-label="نمودار ارتباط موجودیت‌های کتابخانه">
+<rect class="box" x="25" y="50" width="220" height="190" rx="8"/><text class="dt" x="135" y="83" text-anchor="middle" font-weight="bold">Members</text><text class="sm" x="135" y="118" text-anchor="middle">PK MemberID</text><text class="sm" x="135" y="148" text-anchor="middle">FullName</text><text class="sm" x="135" y="178" text-anchor="middle">Phone</text>
+<rect class="box" x="655" y="50" width="220" height="190" rx="8"/><text class="dt" x="765" y="83" text-anchor="middle" font-weight="bold">Books</text><text class="sm" x="765" y="118" text-anchor="middle">PK BookID</text><text class="sm" x="765" y="148" text-anchor="middle">Title</text><text class="sm" x="765" y="178" text-anchor="middle">Author</text>
+<rect class="box" x="345" y="65" width="210" height="165" rx="8"/><text class="dt" x="450" y="98" text-anchor="middle" font-weight="bold">Loans</text><text class="sm" x="450" y="132" text-anchor="middle">PK LoanID</text><text class="sm" x="450" y="162" text-anchor="middle">FK MemberID</text><text class="sm" x="450" y="192" text-anchor="middle">FK BookID</text>
+<path class="edge" d="M245 145 H345 M555 145 H655"/><text class="sm" x="292" y="130" text-anchor="middle">۱</text><text class="sm" x="320" y="168" text-anchor="middle">چند</text><text class="sm" x="605" y="130" text-anchor="middle">چند</text><text class="sm" x="632" y="168" text-anchor="middle">۱</text>
+</svg></div>
+<div class="callout">PK یعنی کلید اصلی (Primary Key) و FK یعنی کلید خارجی (Foreign Key).</div></section>
+
+<section id="types"><div class="head"><span class="no">08</span><h2>انتخاب نوع داده برای فیلدها</h2></div>
+<p class="lead">برای هر فیلد باید نوع داده‌ای انتخاب کنیم که با اطلاعات ذخیره‌شده متناسب باشد.</p>
+<table><tr><th>نوع داده</th><th>کاربرد</th><th>مثال</th></tr><tr><td>INT</td><td>عدد صحیح</td><td>شناسه یا تعداد</td></tr><tr><td>VARCHAR(n)</td><td>متن با طول متغیر</td><td>نام و عنوان کتاب</td></tr><tr><td>TEXT</td><td>متن بلند</td><td>توضیحات کتاب</td></tr><tr><td>DATE</td><td>تاریخ</td><td>تاریخ عضویت</td></tr><tr><td>DATETIME</td><td>تاریخ و زمان</td><td>زمان ثبت</td></tr><tr><td>DECIMAL(p,s)</td><td>عدد اعشاری دقیق</td><td>مبلغ جریمه</td></tr><tr><td>BOOLEAN / TINYINT(1)</td><td>مقدار درست یا نادرست</td><td>فعال بودن عضو</td></tr></table></section>
+
+<section id="create"><div class="head"><span class="no">09</span><h2>دستور ایجاد جدول (CREATE TABLE)</h2></div>
+<p>با CREATE TABLE جدول جدید می‌سازیم و در آن نام ستون‌ها، نوع داده و محدودیت‌هایی مانند کلید اصلی و خارجی را مشخص می‌کنیم.</p>
+<div class="code-title">ساخت جدول اعضا، کتاب‌ها و امانت‌ها</div>
+<pre class="code">CREATE TABLE Members (
+  MemberID INT AUTO_INCREMENT PRIMARY KEY,
+  FullName VARCHAR(100) NOT NULL,
+  Phone VARCHAR(20),
+  JoinDate DATE NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE Books (
+  BookID INT AUTO_INCREMENT PRIMARY KEY,
+  Title VARCHAR(200) NOT NULL,
+  Author VARCHAR(100),
+  ISBN VARCHAR(20) UNIQUE,
+  PublishYear SMALLINT
+) ENGINE=InnoDB;
+
+CREATE TABLE Loans (
+  LoanID INT AUTO_INCREMENT PRIMARY KEY,
+  BookID INT NOT NULL,
+  MemberID INT NOT NULL,
+  LoanDate DATE NOT NULL,
+  ReturnDate DATE,
+  FOREIGN KEY (BookID) REFERENCES Books(BookID),
+  FOREIGN KEY (MemberID) REFERENCES Members(MemberID)
+) ENGINE=InnoDB;</pre>
+<div class="callout">AUTO_INCREMENT شناسه را خودکار افزایش می‌دهد. NOT NULL یعنی مقدار خالی مجاز نیست و UNIQUE از تکراری شدن مقدار جلوگیری می‌کند.</div></section>
+
+<section id="alter"><div class="head"><span class="no">10</span><h2>دستور ALTER TABLE</h2></div>
+<p>اگر بعد از ساخت جدول بخواهیم ساختار آن را تغییر دهیم، از ALTER TABLE استفاده می‌کنیم.</p>
+<div class="code-title">افزودن ستون جدید</div><pre class="code">ALTER TABLE Books
+ADD COLUMN Publisher VARCHAR(100);</pre>
+<div class="code-title">تغییر نوع یا تعریف ستون</div><pre class="code">ALTER TABLE Books
+MODIFY COLUMN Title VARCHAR(250) NOT NULL;</pre>
+<div class="code-title">تغییر نام ستون (در نسخه‌های پشتیبان MySQL)</div><pre class="code">ALTER TABLE Books
+RENAME COLUMN Publisher TO PublisherName;</pre>
+<div class="code-title">حذف ستون</div><pre class="code">ALTER TABLE Books
+DROP COLUMN PublisherName;</pre>
+<div class="callout">پیش از تغییر یا حذف ساختار، از اطلاعات مهم نسخه پشتیبان بگیر؛ حذف ستون می‌تواند داده‌های آن را هم از بین ببرد.</div></section>
+
+<section><div class="head"><span class="no">11</span><h2>جمع‌بندی</h2></div>
+<table><tr><th>اصطلاح</th><th>معنی کوتاه</th></tr><tr><td>DBMS</td><td>نرم‌افزار مدیریت پایگاه داده</td></tr><tr><td>SQL</td><td>زبان کار با پایگاه داده‌های رابطه‌ای</td></tr><tr><td>MySQL</td><td>سیستم مدیریت پایگاه داده رابطه‌ای</td></tr><tr><td>Collation</td><td>قواعد مقایسه و مرتب‌سازی متن</td></tr><tr><td>GRANT</td><td>اعطای مجوز به کاربر</td></tr><tr><td>phpMyAdmin</td><td>ابزار تحت وب مدیریت MySQL و MariaDB</td></tr><tr><td>CREATE TABLE</td><td>ساخت جدول جدید</td></tr><tr><td>ALTER TABLE</td><td>تغییر ساختار جدول موجود</td></tr></table></section>
+</main><footer>کارگاه آموزشی پایگاه داده · پروژه نمونه مدیریت کتابخانه</footer>
+</body></html>
